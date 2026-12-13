@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 
 /* Stagger helper for .reveal elements */
 export const delay = (seconds: number) => ({ '--d': `${seconds}s` }) as CSSProperties;
@@ -19,6 +19,56 @@ export const Hl = ({ children, color, delay = 0.2, className = '' }: { children:
     {children}
   </span>
 );
+
+/*
+ * Types a word, holds it, deletes it, types the next: a terminal-style cursor
+ * blinks at the end. Starts on the first word fully written, so the prerendered
+ * HTML and reduced-motion visitors get a complete, still headline.
+ */
+export const Typewriter = ({ words, startAfter = 1.6, hold = 1.8 }: { words: readonly string[]; startAfter?: number; hold?: number }) => {
+  const [text, setText] = useState(words[0]);
+
+  useEffect(() => {
+    const still =
+      words.length < 2 ||
+      navigator.userAgent === 'ReactSnap' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) return;
+
+    let i = 0;
+    let n = words[0].length;
+    let deleting = true;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const step = () => {
+      n += deleting ? -1 : 1;
+      if (deleting && n <= 0) {
+        deleting = false;
+        i = (i + 1) % words.length;
+        n = 0;
+      }
+      setText(words[i].slice(0, n));
+
+      let wait = deleting ? 35 : 70 + Math.random() * 50;
+      if (!deleting && n === 0) wait = 260;
+      if (!deleting && n === words[i].length) {
+        deleting = true;
+        wait = hold * 1000;
+      }
+      timer = setTimeout(step, wait);
+    };
+
+    timer = setTimeout(step, (startAfter + hold) * 1000);
+    return () => clearTimeout(timer);
+  }, [words, startAfter, hold]);
+
+  return (
+    <>
+      {text}
+      <span className="caret" />
+    </>
+  );
+};
 
 /* Circular text badge that turns slowly, like a sticker on a coffee cup. */
 export const SpinBadge = ({ text, className = '', children }: { text: string; className?: string; children?: ReactNode }) => {

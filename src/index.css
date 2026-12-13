@@ -74,6 +74,13 @@
     .screen { padding-top: calc(var(--nav) + 1rem); padding-bottom: 1.5rem; }
   }
 
+  /* Phones and tablets: each section is as tall as its content, with an even
+     rhythm between them, instead of being stretched to a full screen */
+  @media (max-width: 1023.98px) {
+    .screen { min-height: 0; padding-top: 4rem; padding-bottom: 4rem; }
+    #top.screen { padding-top: calc(var(--nav) + 1.75rem); padding-bottom: 3.5rem; }
+  }
+
   /* Big condensed headline, as in the reference */
   .display {
     @apply font-display font-normal uppercase;
@@ -141,6 +148,18 @@
   transition-delay: var(--d, 0.2s);
 }
 .in .hl::before, .hl.in::before { transform: scaleX(1); }
+
+/* Terminal cursor that blinks after the typed headline word */
+.caret {
+  display: inline-block;
+  width: 0.11em;
+  height: 0.74em;
+  margin-left: 0.06em;
+  vertical-align: -0.02em;
+  background: currentColor;
+  animation: caret-blink 1s step-end infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
 
 /* Gentle lift on hover, only where a mouse exists */
 @media (hover: hover) {

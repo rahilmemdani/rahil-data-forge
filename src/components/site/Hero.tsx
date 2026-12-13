@@ -1,7 +1,10 @@
 import { ArrowRight, Download } from 'lucide-react';
 import { profile } from '@/data/site';
 import { trackEvent } from '@/lib/analytics';
-import { Hl, SpinBadge, delay } from './bits';
+import { Hl, SpinBadge, Typewriter, delay } from './bits';
+
+/* What the first highlighted line cycles through, all from real work. Keep each to about 14 characters so it fits on a phone. */
+const BUILDS = ['SaaS platforms', 'AI agents', 'real-time APIs', 'cloud apps'] as const;
 
 const Hero = () => (
   <section id="top" aria-label="Introduction" className="screen bg-paper">
@@ -13,21 +16,26 @@ const Hero = () => (
         </div>
 
         <h1 className="display mt-4 text-[clamp(2.7rem,7.4vw,5.4rem)] leading-[0.98]">
-          <span className="reveal block">I build</span>
-          <span className="reveal mt-1 block" style={delay(0.08)}>
-            <Hl color="var(--orange)" delay={0.35}>
-              <span className="text-white">websites,</span>
-            </Hl>
-          </span>
-          <span className="reveal mt-1 block" style={delay(0.16)}>
-            <Hl color="var(--yellow)" delay={0.55}>
-              data pipelines
-            </Hl>
-          </span>
-          <span className="reveal mt-1 block" style={delay(0.24)}>
-            <Hl color="var(--blue)" delay={0.75}>
-              <span className="text-white">&amp; secure systems</span>
-            </Hl>
+          <span className="sr-only">I build SaaS platforms, AI agents, real-time APIs, cloud apps, data pipelines and secure systems</span>
+          <span aria-hidden="true">
+            <span className="reveal block">I build</span>
+            <span className="reveal mt-1 block" style={delay(0.08)}>
+              <Hl color="var(--orange)" delay={0.35}>
+                <span className="text-white">
+                  <Typewriter words={BUILDS} />
+                </span>
+              </Hl>
+            </span>
+            <span className="reveal mt-1 block" style={delay(0.16)}>
+              <Hl color="var(--yellow)" delay={0.55}>
+                data pipelines
+              </Hl>
+            </span>
+            <span className="reveal mt-1 block" style={delay(0.24)}>
+              <Hl color="var(--blue)" delay={0.75}>
+                <span className="text-white">&amp; secure systems</span>
+              </Hl>
+            </span>
           </span>
         </h1>
 
