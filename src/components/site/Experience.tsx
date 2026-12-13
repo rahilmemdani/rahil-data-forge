@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, Briefcase, GraduationCap, Laptop, Sprout, X, type LucideIcon } from 'lucide-react';
 import { awards, certifications, education, experience } from '@/data/site';
 import { Hl, Screen, delay } from './bits';
@@ -25,14 +26,16 @@ const AwardViewer = ({ award, onClose }: { award: Award; onClose: () => void }) 
     };
   }, [onClose]);
 
-  return (
+  // Portalled to <body>: the section's FitScreens zoom would otherwise scale
+  // this fixed layer too and push it past the edges of the screen.
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/70 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={award.title}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white animate-in fade-in zoom-in-95 duration-200"
+        className="flex max-h-[calc(100svh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white animate-in fade-in zoom-in-95 duration-200"
       >
         <div className="flex items-start justify-between gap-4 p-5">
           <div>
@@ -46,11 +49,18 @@ const AwardViewer = ({ award, onClose }: { award: Award; onClose: () => void }) 
         </div>
         <div className="space-y-3 overflow-y-auto px-5 pb-5">
           {award.images.map((src, i) => (
-            <img key={src} src={src} alt={`${award.title}, photo ${i + 1}`} className="w-full rounded-2xl" loading="lazy" />
+            <img
+              key={src}
+              src={src}
+              alt={`${award.title}, photo ${i + 1}`}
+              className="mx-auto max-h-[calc(100svh-14rem)] w-auto max-w-full rounded-2xl object-contain"
+              loading="lazy"
+            />
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

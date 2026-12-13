@@ -51,22 +51,55 @@ const Hero = () => (
         </div>
       </div>
 
-      <div className="reveal relative" style={delay(0.2)}>
-        <img
-          src="/illustrations/hero.jpg"
-          alt="Line illustration of a developer typing on a laptop on an orange bean bag, under a hanging lamp"
-          className="ink-art mx-auto w-full max-w-[19rem] md:max-w-none"
-          width={1400}
-          height={1050}
-          fetchPriority="high"
+      {/*
+        Portrait, sticker style: a die-cut cutout (white outline baked into the
+        file) standing in a blue arch, head breaking out over a yellow sun,
+        with ink doodles that match the line illustrations elsewhere.
+      */}
+      <div className="reveal relative mx-auto aspect-[5/6] w-full max-w-[19rem] sm:max-w-[23rem] md:max-w-[28rem]" style={delay(0.2)}>
+        <span aria-hidden="true" className="absolute left-[28%] top-0 aspect-square w-[50%] rounded-full bg-yellow" />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-[6%] right-[4%] top-[27%] translate-x-2.5 translate-y-2.5 rounded-t-full border-[2.5px] border-ink"
         />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-[6%] right-[4%] top-[27%] rounded-t-full bg-blue bg-[radial-gradient(rgba(255,255,255,0.22)_1.2px,transparent_1.3px)] bg-[length:16px_16px]"
+        />
+
+        <img
+          src="/photos/rahil-cutout.webp"
+          alt="Rahil Memdani in a navy blazer and white shirt, smiling"
+          className="absolute bottom-0 left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2"
+          width={748}
+          height={876}
+          fetchPriority="high"
+          decoding="async"
+        />
+
+        {/* Ink pop lines by the head, and a small orange spark */}
+        <svg aria-hidden="true" viewBox="0 0 60 60" className="absolute left-[10%] top-[4%] w-[13%] text-ink" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+          <path d="M44 40 L22 26" />
+          <path d="M42 22 L30 6" />
+          <path d="M40 52 L12 50" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute right-[6%] top-[6%] w-[9%] text-orange" fill="currentColor">
+          <path d="M20 0 C21.5 13 27 18.5 40 20 C27 21.5 21.5 27 20 40 C18.5 27 13 21.5 0 20 C13 18.5 18.5 13 20 0 Z" />
+        </svg>
+
         <SpinBadge
           text="co-founder • basecase tech • perth • "
-          className="absolute -top-2 right-0 h-24 w-24 bg-yellow text-ink sm:h-28 sm:w-28 md:right-[4%] md:top-[6%]"
+          className="absolute -right-1 top-[30%] h-20 w-20 border-2 border-ink bg-white text-ink sm:h-24 sm:w-24 md:-right-3 md:h-28 md:w-28"
         >
-          <span className="display text-2xl leading-none text-orange">BC</span>
+          {/* Basecase Tech mark: ( ■ ) */}
+          <svg viewBox="0 0 56 32" className="w-9 md:w-11" aria-hidden="true">
+            <path d="M11 3 Q2 16 11 29 M45 3 Q54 16 45 29" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="21" y="9.5" width="14" height="14" rx="1.5" fill="var(--blue)" />
+          </svg>
         </SpinBadge>
-        <span className="sticker absolute bottom-[12%] left-0 -rotate-6 bg-blue text-white md:left-[4%]">Open for projects</span>
+        <span className="sticker absolute bottom-[9%] -left-1 -rotate-6 border-2 border-ink bg-white text-ink md:-left-4">
+          Open for projects
+        </span>
       </div>
     </div>
   </section>

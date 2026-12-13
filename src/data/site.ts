@@ -116,7 +116,7 @@ export const numbers = [
 export const growIndigo = {
   url: 'https://www.growindigo.co.in/',
   story:
-    'Five years on AgriCloud, the platform behind 2M+ farmers across 15+ Indian states. The biggest job was rebuilding it from a monolith into a multi-tenant platform, with Postgres row-level security and Snowflake for the heavy data, without the farmers noticing.',
+    'Five years on AgriCloud, the app 2M+ farmers across 15+ Indian states rely on. The big one: I rebuilt it from scratch to handle far more data and many businesses at once, and kept it live the whole time.',
   tools: ['React', 'Node.js', '.NET Core', 'Python', 'Snowflake', 'PostgreSQL', 'MongoDB', 'AWS', 'Docker', 'Power BI'],
 };
 
